@@ -38,4 +38,24 @@ Milchbrötchen 1,85
 Preisvorteil -0,16
 Küchentücher 3-lagig 2,65
 Safa Rinderhack 8,79
-zu zahlen 79,01`;function parse(text){let items=[],total=null;for(let line of text.split(/\n/)){line=line.trim();let m=line.match(/^(.+?)\s+(-?\d+[,.]\d{2})(?:\s+[AB])?$/);if(!m)continue;let name=m[1].trim(),value=Math.round(Number(m[2].replace(',','.'))*100);if(/^(zu zahlen|total|summe|amount due)$/i.test(name)){total=value;break}if(/EUR\/kg|^\d|^EUR|^MWST/i.test(name))continue;let q=name.match(/\s+(\d+[,.]\d{2})\s*x\s*(\d+)$/i),qty=q?Number(q[2]):1;if(q)name=name.slice(0,q.index);if(/^preisvorteil/i.test(name)&&items.length){items[items.length-1].discount=(items[items.length-1].discount||0)+value;continue}if(value>=0&&qty>0)items.push({name,qty,price:q?Math.round(Number(q[1].replace(',','.'))*100):value,lineTotal:value,deposit:/^pfand/i.test(name)});}let sum=items.reduce((a,i)=>a+i.lineTotal+(i.discount||0),0);return {items,total,sum,valid:total!==null&&total===sum&&items.length>0};}root.Receipt={sample,parse};})(typeof window==='undefined'?globalThis:window);
+zu zahlen 79,01`;const edeka=`EDEKA Hundrieser
+42551 Velbert
+Frühkartoffeln 2,99 A
+G&G Nacken-St 4,49 € x 2 8,98 A
+G&G Rec. Toil.Pap 2,55 B
+Laugen-Brioche 2,29 A
+Bio E.Tomaten St. 0,69 A
+G&G Tomatenmark 0,89 A
+E.Regio.JB Beins. 10,99 A
+Iglo Fischstäbch. 4,99 A
+B.O Weizenbag 1,49 € x 2 2,98 A
+Harry Anno 1688 2,49 A
+Softlan Weichspü. 1,59 B
+Bananen Chiquita 2,33 A
+G&G Vollwaschpulv. 3,35 B
+Pos.anz: 15
+SUMME € 47,11
+Datum: 30.12.2026`;
+const cents=x=>Math.round(Number(x.replace(',','.'))*100);
+function parse(text){let items=[],total=null,payment=null,ended=false,warnings=[];for(let raw of text.split(/\n/)){let line=raw.trim().replace(/^[|©\\]+\s*/, '').replace(/[\\|]+$/,'').trim().replace(/[ÀÁàá]\s*\d?$/,' A');let m=line.match(/(-?\d+[,.]\d{2})(?:\s*[AB])?\s*$/i);if(/^(summe|zu zahlen|total|amount due)\b/i.test(line)){if(m)total=cents(m[1]);ended=true;continue;}if(/^(mastercard|mas\s*[‘’']?ercard|karte|barzahlung|betrag eur|bet\s*ag eur)\b/i.test(line)){if(m)payment=cents(m[1]);ended=true;continue;}if(/kundenbeleg|^pos[. ]?anz|^mwst|^zahlung erfolgt/i.test(line)){ended=true;continue;}if(ended||!m||/EUR\/kg|^\d|^EUR|^MWST|^tel\b|^www\.|^datum|^uhrzeit/i.test(line))continue;let name=line.slice(0,m.index).trim(),value=cents(m[1]);if(!name)continue;let q=name.match(/\s+(\d+[,.]\d{2})\s*€?\s*[x×]\s*(\d+)$/i),qty=q?Number(q[2]):1;if(q)name=name.slice(0,q.index);if(/^preisvorteil/i.test(name)&&items.length){items[items.length-1].discount=(items[items.length-1].discount||0)+value;continue;}if(value>=0&&qty>0){let price=q?cents(q[1]):value;if(price*qty!==value)warnings.push('Check quantity: '+name);items.push({name,qty,price,lineTotal:value,deposit:/^pfand/i.test(name)});}}if(total===null)total=payment;else if(payment!==null&&payment!==total)warnings.push('Payment differs from total');let sum=items.reduce((a,i)=>a+i.lineTotal+(i.discount||0),0);return {items,total,sum,warnings,valid:total!==null&&total===sum&&items.length>0&&!warnings.length};}
+root.Receipt={sample,edeka,parse};})(typeof window==='undefined'?globalThis:window);
