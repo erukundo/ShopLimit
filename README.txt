@@ -1,2 +1,2 @@
-ShopLimit v3.6 Beta
-Based on v3.5.3. OCR and receipt parser unchanged. Raw OCR text is collapsed by default; recognized products shown first. Shopping insights, price history with user-defined aliases, full JSON backup/restore. Prices are recorded unit/line prices, not normalized by weight or pack size. Upload all 11 files to GitHub Pages; keep existing browser data. Export a private backup before restoring or updating.
+ShopLimit v3.7 Beta
+Based on v3.6. OCR engine and receipt parser unchanged. Optional monthly budget, editable store, remembered name corrections and conservative suggestions, normalized prices where receipt weight or manually verified quantity exists, estimated spending breakdown, receipt table and complete settings backup. Upload all 11 files to GitHub Pages. Export a private backup before updating or restoring. No browser data deletion. Cross-device and live mobile regression tests required.
