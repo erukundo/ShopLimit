@@ -1,2 +1,3 @@
-ShopLimit v3.5.1 Beta - cache-safe automatic receipt import
-Upload all 11 files to the existing repository. Versioned JS URLs prevent mixing old and new scripts. Navigation uses network-first with offline fallback. Local storage keys are unchanged. Automatic OCR / PDF extraction; optional collapsed crop. If an OCR retry fails, preserve usable results. OCR and PDF libraries require internet on first use; real phone testing required.
+ShopLimit v3.5.2 Beta
+Fix: separate receipt scanner session from product scanner session to prevent startup redeclaration error. Versioned scripts and cache updated. Automatic receipt import, optional cropping and PDF support retained. Upload all 11 files to the existing GitHub Pages repository. Do not clear browser data.
+Validation: Chromium DOM test with simulated localStorage and OCR; both sample receipts and history save passed. Live OCR/PDF and service worker deployment still require testing.
