@@ -1,2 +1,2 @@
-ShopLimit v3.5.3 Beta
-Receipt parser: OCR tax suffix repair with reconciliation and explicit confirmation. Store detection: receipt header and official website rather than VAT footer. Automatic scanning, PDF support and existing storage retained. Upload all 11 files to GitHub Pages; do not clear browser data.
+ShopLimit v3.6 Beta
+Based on v3.5.3. OCR and receipt parser unchanged. Raw OCR text is collapsed by default; recognized products shown first. Shopping insights, price history with user-defined aliases, full JSON backup/restore. Prices are recorded unit/line prices, not normalized by weight or pack size. Upload all 11 files to GitHub Pages; keep existing browser data. Export a private backup before restoring or updating.

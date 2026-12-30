@@ -1,5 +1,5 @@
-const C='shoplimit-v353';
-const ASSETS=['./','./index.html','./scanner.html','./allergy.js?v=353','./smart.js?v=353','./receipt.js?v=353','./manifest.json','./icon-192.png','./icon-512.png'];
+const C='shoplimit-v360';
+const ASSETS=['./','./index.html','./scanner.html','./allergy.js?v=360','./smart.js?v=360','./receipt.js?v=360','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shoplimit-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
