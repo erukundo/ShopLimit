@@ -1,2 +1,2 @@
-ShopLimit v3.5 Beta
-Upload all 11 files to the existing GitHub Pages repository. Storage keys unchanged. Automatic full image recognition; PDF text extraction with OCR fallback; optional collapsed crop/rotation; compact editor. PDF.js and Tesseract load from CDN when needed (internet required for first use). PDF support limited to 30 pages per receipt. Real Android/iOS OCR and PDF tests required. No guessed prices.
+ShopLimit v3.5.1 Beta - cache-safe automatic receipt import
+Upload all 11 files to the existing repository. Versioned JS URLs prevent mixing old and new scripts. Navigation uses network-first with offline fallback. Local storage keys are unchanged. Automatic OCR / PDF extraction; optional collapsed crop. If an OCR retry fails, preserve usable results. OCR and PDF libraries require internet on first use; real phone testing required.

@@ -1,1 +1,8 @@
-const C='shoplimit-v35';self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./scanner.html','./allergy.js','./smart.js','./receipt.js','./manifest.json','./icon-192.png','./icon-512.png'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shoplimit-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))})
+const C='shoplimit-v351';
+const ASSETS=['./','./index.html','./scanner.html','./allergy.js?v=351','./smart.js?v=351','./receipt.js?v=351','./manifest.json','./icon-192.png','./icon-512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('shoplimit-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;
+ if(r.mode==='navigate'){e.respondWith(fetch(r,{cache:'no-cache'}).catch(async()=>{const c=await caches.open(C);return (await c.match(new URL(r.url).pathname.endsWith('/scanner.html')?'./scanner.html':'./index.html'))||Response.error()}));return;}
+ e.respondWith(caches.open(C).then(async c=>{const hit=await c.match(r);if(hit)return hit;return fetch(r);}));
+});
